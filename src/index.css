@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Palette — CSS variables so light/dark never needs a rebuild.       */
+/* Light is the default. A saved manual choice (data-theme) always    */
+/* wins; otherwise the device preference applies.                     */
+/* ------------------------------------------------------------------ */
+:root,
+:root[data-theme="light"] {
+  --bg: #f3f4ef;
+  --ink: #14213d;
+  --muted: #55607a;
+  --line: #cfd3c8;
+  --accent: #2f4bff;
+  --card: #e9ebe2;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1730;
+    --ink: #eef0f6;
+    --muted: #a1abc4;
+    --line: #2a3558;
+    --accent: #9aabff;
+    --card: #16203f;
+    --on-accent: #0f1730;
+    color-scheme: dark;
+  }
+}
+
+/* Explicit manual dark (must stay after the media query to win ties) */
+:root[data-theme="dark"] {
+  --bg: #0f1730;
+  --ink: #eef0f6;
+  --muted: #a1abc4;
+  --line: #2a3558;
+  --accent: #9aabff;
+  --card: #16203f;
+  --on-accent: #0f1730;
+  color-scheme: dark;
+}
+
+/* Tailwind v4: map utility colours onto the variables above.         */
+/* `inline` keeps var() references instead of baking in light values. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-on-accent: var(--on-accent);
+  --font-serif: "Instrument Serif", "Georgia", "Times New Roman", serif;
+  --font-sans: "Instrument Sans", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                               */
+/* ------------------------------------------------------------------ */
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Smooth anchor scrolling only when the user is fine with motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Keep anchored sections clear of the sticky header */
+section[id],
+div[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Max-width measure for every section */
+.container-x {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+/* Screen-reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link — hidden until focused */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero — the one page-load moment. Each word slides up from behind   */
+/* a mask. "Kumar" is italic, in the accent colour, and trails       */
+/* "Ashish" by a beat.                                               */
+/* ------------------------------------------------------------------ */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* room for the italic overhang + serif descenders so nothing clips */
+  padding-right: 0.12em;
+  margin-right: -0.12em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hero-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: hero-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-word--second {
+    animation-delay: 0.16s;
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(115%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Project accordion — height via grid-template-rows 0fr -> 1fr.      */
+/* Visibility is delayed on close so collapsed links leave the tab    */
+/* order and the accessibility tree only after the animation ends.    */
+/* ------------------------------------------------------------------ */
+.project-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.55s;
+}
+.project-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.project-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion — kill animation/transition durations globally.     */
+/* The hero words use `both` fill, so they land in their final,       */
+/* visible state instantly rather than staying hidden.                */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

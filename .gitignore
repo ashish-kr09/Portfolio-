@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+*.local
+
+# Environment — never commit a real token. See .env.example
+.env
+.env.local
+.env.*.local
+!.env.example

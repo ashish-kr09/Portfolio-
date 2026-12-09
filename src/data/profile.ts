@@ -1,0 +1,77 @@
+/**
+ * All editable profile content lives here.
+ * Change the text below and the site updates — no component edits needed.
+ */
+
+export interface TimelineItem {
+  /** Main line, shown in serif. */
+  heading: string;
+  /** Secondary line (institution / employer), shown muted. */
+  subheading?: string;
+  /** Date range or result, shown muted. */
+  period?: string;
+  /** Detail lines. */
+  points: string[];
+}
+
+export interface Skill {
+  label: string;
+  values: string;
+}
+
+export const profile = {
+  name: "Ashish Kumar",
+  firstName: "Ashish",
+  lastName: "Kumar",
+  location: "Kolkata, West Bengal",
+  locationShort: "Kolkata",
+  heroSentence:
+    "Computer Science student in Kolkata. I build web apps with Python, React and a little machine learning.",
+  email: "bd8566987@gmail.com",
+  githubUsername: "knightking18-kss",
+  githubUrl: "https://github.com/knightking18-kss",
+  /** TODO: replace with your LinkedIn URL. Leave "" to hide the button. */
+  linkedinUrl: "",
+  /** TODO: add your resume PDF to /public (e.g. /public/resume.pdf) and set its path here. Leave "" to hide the button. */
+  resumeUrl: "",
+  availability:
+    "I'm open to internships and student projects, and I'd love to hear what you're working on.",
+};
+
+export const experience: TimelineItem[] = [
+  {
+    heading: "AI Web Development Intern",
+    subheading: "Inamigous",
+    period: "2026",
+    points: [
+      "Built web applications with AI and machine learning frameworks",
+      "Worked with a team to implement ML algorithms",
+      "Joined code reviews and debugging",
+      "Gathered requirements in client meetings and reported progress",
+    ],
+  },
+];
+
+export const education: TimelineItem[] = [
+  {
+    heading: "Techno India University",
+    subheading: "B.Tech in Computer Science",
+    period: "2024 to 2028",
+    points: ["Student Representative.", "Member, Coding Club."],
+  },
+  {
+    heading: "Vidya Jyoti School, Gamharia, Jharkhand",
+    points: [
+      "Class 12 Science (PCM with Computer Science): 82%. School President.",
+      "Class 10: 85.5%.",
+    ],
+  },
+];
+
+export const skills: Skill[] = [
+  { label: "Languages", values: "Python, C" },
+  { label: "Data and ML", values: "NumPy, Pandas, machine learning fundamentals" },
+  { label: "Databases", values: "DBMS, SQL" },
+  { label: "Core CS", values: "Data structures and algorithms" },
+  { label: "Design and docs", values: "Canva, MS Word, PowerPoint" },
+];

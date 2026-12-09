@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashish Kumar — Computer Science Student in Kolkata</title>
+    <meta
+      name="description"
+      content="Portfolio of Ashish Kumar, a Computer Science student in Kolkata. I build web apps with Python, React and a little machine learning."
+    />
+    <meta name="author" content="Ashish Kumar" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ashish Kumar — Computer Science Student in Kolkata" />
+    <meta
+      property="og:description"
+      content="I build web apps with Python, React and a little machine learning."
+    />
+    <!-- TODO: replace with your deployed URL -->
+    <meta property="og:url" content="https://ashish-kumar.vercel.app/" />
+    <!-- TODO: add a 1200x630 share image to /public and point this at it -->
+    <meta property="og:image" content="./og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ashish Kumar — Computer Science Student in Kolkata" />
+    <meta
+      name="twitter:description"
+      content="I build web apps with Python, React and a little machine learning."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F4EF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1730" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply the saved theme before first paint, so there is no flash.
+         Falls back to the device preference when nothing is saved. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ashish-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.dataset.theme = 'dark';
+          } else {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {
+          /* localStorage unavailable — CSS media query still applies */
+        }
+      })();
+    </script>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ashish Kumar",
+        "description": "Computer Science student in Kolkata. I build web apps with Python, React and a little machine learning.",
+        "email": "mailto:bd8566987@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kolkata",
+          "addressRegion": "West Bengal",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Techno India University"
+        },
+        "knowsAbout": ["Python", "C", "React", "Machine Learning", "SQL", "Data Structures and Algorithms"],
+        "sameAs": ["https://github.com/knightking18-kss"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
