@@ -30,8 +30,8 @@ export const profile = {
   email: "bd8566987@gmail.com",
   githubUsername: "knightking18-kss",
   githubUrl: "https://github.com/knightking18-kss",
-  /** TODO: replace with your LinkedIn URL. Leave "" to hide the button. */
-  linkedinUrl: "",
+  linkedinUrl:
+    "https://www.linkedin.com/in/ashish-kumar-a720b7323?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   /** TODO: add your resume PDF to /public (e.g. /public/resume.pdf) and set its path here. Leave "" to hide the button. */
   resumeUrl: "",
   availability:

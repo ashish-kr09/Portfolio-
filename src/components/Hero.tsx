@@ -1,5 +1,5 @@
 import { profile } from "../data/profile";
-import { GithubIcon, MailIcon } from "./icons";
+import { GithubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 const buttonBase =
   "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold tracking-[-0.01em] shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
@@ -45,6 +45,17 @@ export function Hero() {
           <MailIcon className="h-4 w-4" />
           Email me
         </a>
+        {profile.linkedinUrl && (
+          <a
+            href={profile.linkedinUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonSecondary}
+          >
+            <LinkedInIcon className="h-4 w-4" />
+            LinkedIn
+          </a>
+        )}
       </div>
       </div>
     </section>
