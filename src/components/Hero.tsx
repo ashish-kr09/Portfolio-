@@ -2,7 +2,7 @@ import { profile } from "../data/profile";
 import { GithubIcon, MailIcon } from "./icons";
 
 const buttonBase =
-  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
+  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold tracking-[-0.01em] shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
 const buttonPrimary = `${buttonBase} bg-accent text-on-accent hover:opacity-90 hover:shadow-md`;
 const buttonSecondary = `${buttonBase} border border-ink/20 bg-white/10 text-ink backdrop-blur-sm hover:border-accent hover:text-accent`;
 
@@ -12,13 +12,13 @@ export function Hero() {
       <div className="container-x hero-inner">
       <h1
         id="hero-name"
-        className="font-serif text-[clamp(4.5rem,14vw,11rem)] font-normal leading-[0.92] tracking-[-0.02em] text-ink"
+        className="font-serif text-[clamp(3.5rem,11vw,9rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink"
       >
         <span className="hero-line">
           <span className="hero-word">{profile.firstName}</span>
         </span>
         <span className="hero-line">
-          <span className="hero-word hero-word--second italic text-accent">
+          <span className="hero-word hero-word--second text-accent">
             {profile.lastName}
           </span>
         </span>

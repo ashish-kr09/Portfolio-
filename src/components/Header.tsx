@@ -87,7 +87,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         <div className="header-zone header-zone--left">
           <a
             href="#top"
-            className="brand-pill glass-pill font-serif text-xl italic leading-none text-ink transition-colors hover:text-accent"
+            className="brand-pill glass-pill font-serif text-xl font-extrabold leading-none tracking-[-0.03em] text-ink transition-colors hover:text-accent"
           >
             {profile.name}
           </a>
@@ -111,7 +111,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             onClick={onToggleTheme}
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
             aria-pressed={isDark}
-            className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent"
+            className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold tracking-[-0.01em] text-ink transition-all duration-200 hover:-translate-y-0.5 hover:text-accent"
           >
             {isDark ? <SunIcon /> : <MoonIcon />}
             <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>

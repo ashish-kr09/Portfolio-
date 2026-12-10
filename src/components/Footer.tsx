@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="footer-band">
       <div className="container-x flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8">
         <p className="text-sm text-band-muted">
-          <span className="font-serif text-lg italic text-band-ink">{profile.name}</span>
+          <span className="font-serif text-lg font-extrabold tracking-[-0.03em] text-band-ink">{profile.name}</span>
           {" — "}
           {profile.location}
         </p>

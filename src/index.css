@@ -5,7 +5,7 @@
 /* Light is the default. A saved manual choice (data-theme) always    */
 /* wins; otherwise the device preference applies.                     */
 /*                                                                    */
-/* Orbid-inspired system: warm ivory light surfaces, lavender ribbed  */
+/* Orbid-inspired system: white light surfaces, lavender ribbed      */
 /* glass hero, warm terracotta dark hero, deep #070709 bands, and     */
 /* frosted midnight-navy project cards.                               */
 /* ------------------------------------------------------------------ */
@@ -13,7 +13,7 @@
 /* Constant in both themes: deep bands + midnight-navy cards */
 :root {
   --band: #070709;
-  --band-ink: #f2efe9;
+  --band-ink: #ffffff;
   --band-muted: #aba39b;
   --band-line: #26262c;
   --band-accent: #e8a37c;
@@ -27,8 +27,8 @@
 
 :root,
 :root[data-theme="light"] {
-  --bg: #f4f1ea;
-  --ink: #191423;
+  --bg: #ffffff;
+  --ink: #0a0a0a;
   --muted: #655e6e;
   --line: #e2dcd0;
   --accent: #5a48c8;
@@ -46,8 +46,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0a0e;
-    --ink: #f2efe9;
+    --bg: #0a0a0a;
+    --ink: #ffffff;
     --muted: #a79f98;
     --line: #26262e;
     --accent: #e8a37c;
@@ -66,8 +66,8 @@
 
 /* Explicit manual dark (must stay after the media query to win ties) */
 :root[data-theme="dark"] {
-  --bg: #0a0a0e;
-  --ink: #f2efe9;
+  --bg: #0a0a0a;
+  --ink: #ffffff;
   --muted: #a79f98;
   --line: #26262e;
   --accent: #e8a37c;
@@ -103,8 +103,8 @@
   --color-navy-muted: var(--navy-muted);
   --color-navy-line: var(--navy-line);
   --color-navy-accent: var(--navy-accent);
-  --font-serif: "Instrument Serif", "Georgia", "Times New Roman", serif;
-  --font-sans: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Plus Jakarta Sans", "Outfit", "Sora", "Poppins", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Outfit", "Sora", "Poppins", system-ui, sans-serif;
 }
 
 /* ------------------------------------------------------------------ */
@@ -256,7 +256,8 @@ div[id] {
   padding: 9px 18px;
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   text-decoration: none;
   transition:

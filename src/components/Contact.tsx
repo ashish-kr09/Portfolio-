@@ -2,7 +2,7 @@ import { profile } from "../data/profile";
 import { ArrowUpRightIcon, GithubIcon, MailIcon } from "./icons";
 
 const buttonBase =
-  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
+  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold tracking-[-0.01em] shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
 const buttonPrimary = `${buttonBase} bg-accent text-on-accent hover:opacity-90 hover:shadow-md`;
 const buttonSecondary = `${buttonBase} border border-ink/20 bg-white/10 text-ink backdrop-blur-sm hover:border-accent hover:text-accent`;
 
@@ -17,10 +17,10 @@ export function Contact() {
         <div className="contact-card fluted rounded-[2.5rem] px-6 py-12 sm:px-12 sm:py-16">
           <h2
             id="contact-heading"
-            className="font-serif text-5xl leading-[1.05] text-ink sm:text-6xl"
+            className="font-serif text-5xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl"
           >
             {"Let's build "}
-            <span className="italic text-accent">something.</span>
+            <span className="text-accent">something.</span>
           </h2>
           <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted">
             {profile.availability}

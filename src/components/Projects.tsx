@@ -41,7 +41,7 @@ export function Projects() {
       <div className="container-x reveal py-16 sm:py-24">
         <h2
           id="projects-heading"
-          className="font-serif text-4xl italic leading-tight text-ink sm:text-5xl"
+          className="font-serif text-4xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl"
         >
           Projects
         </h2>
