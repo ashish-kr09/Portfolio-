@@ -2,13 +2,14 @@ import { profile } from "../data/profile";
 import { GithubIcon, MailIcon } from "./icons";
 
 const buttonBase =
-  "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 motion-safe:hover:-translate-y-0.5";
-const buttonPrimary = `${buttonBase} bg-accent text-on-accent hover:opacity-90`;
-const buttonSecondary = `${buttonBase} border border-line bg-transparent text-ink hover:border-accent hover:text-accent`;
+  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
+const buttonPrimary = `${buttonBase} bg-accent text-on-accent hover:opacity-90 hover:shadow-md`;
+const buttonSecondary = `${buttonBase} border border-ink/20 bg-white/10 text-ink backdrop-blur-sm hover:border-accent hover:text-accent`;
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-name" className="container-x pt-16 sm:pt-24">
+    <section aria-labelledby="hero-name" className="hero-band fluted">
+      <div className="container-x hero-inner">
       <h1
         id="hero-name"
         className="font-serif text-[clamp(4.5rem,14vw,11rem)] font-normal leading-[0.92] tracking-[-0.02em] text-ink"
@@ -44,6 +45,7 @@ export function Hero() {
           <MailIcon className="h-4 w-4" />
           Email me
         </a>
+      </div>
       </div>
     </section>
   );

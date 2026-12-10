@@ -11,7 +11,7 @@ export function Timeline({ id, title, items }: TimelineProps) {
     <section aria-labelledby={`${id}-heading`} className="min-w-0">
       <h2
         id={`${id}-heading`}
-        className="font-serif text-4xl leading-tight text-ink sm:text-5xl"
+        className="font-serif text-4xl italic leading-tight text-ink sm:text-5xl"
       >
         {title}
       </h2>
@@ -22,13 +22,13 @@ export function Timeline({ id, title, items }: TimelineProps) {
             {/* Dot on the timeline rule */}
             <span
               aria-hidden="true"
-              className="absolute -left-7 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent"
+              className="absolute -left-7 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent ring-4 ring-[var(--bg)]"
             />
             <h3 className="font-serif text-2xl leading-snug text-ink">
               {item.heading}
             </h3>
             {(item.subheading || item.period) && (
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-xs font-semibold uppercase leading-relaxed tracking-[0.16em] text-muted">
                 {item.subheading}
                 {item.subheading && item.period ? " · " : ""}
                 {item.period}

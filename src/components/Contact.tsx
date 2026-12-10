@@ -2,9 +2,9 @@ import { profile } from "../data/profile";
 import { ArrowUpRightIcon, GithubIcon, MailIcon } from "./icons";
 
 const buttonBase =
-  "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 motion-safe:hover:-translate-y-0.5";
-const buttonPrimary = `${buttonBase} bg-accent text-on-accent hover:opacity-90`;
-const buttonSecondary = `${buttonBase} border border-line bg-transparent text-ink hover:border-accent hover:text-accent`;
+  "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5";
+const buttonPrimary = `${buttonBase} bg-accent text-on-accent hover:opacity-90 hover:shadow-md`;
+const buttonSecondary = `${buttonBase} border border-ink/20 bg-white/10 text-ink backdrop-blur-sm hover:border-accent hover:text-accent`;
 
 export function Contact() {
   return (
@@ -13,13 +13,14 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="border-t border-line"
     >
-      <div className="container-x py-16 sm:py-24">
-        <div className="rounded-[2rem] border border-line bg-card px-6 py-12 sm:px-12 sm:py-16">
+      <div className="container-x reveal py-16 sm:py-24">
+        <div className="contact-card fluted rounded-[2.5rem] px-6 py-12 sm:px-12 sm:py-16">
           <h2
             id="contact-heading"
             className="font-serif text-5xl leading-[1.05] text-ink sm:text-6xl"
           >
-            Let's build something.
+            {"Let's build "}
+            <span className="italic text-accent">something.</span>
           </h2>
           <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted">
             {profile.availability}

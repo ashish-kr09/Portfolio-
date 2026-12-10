@@ -11,12 +11,10 @@ function SkeletonRows() {
         <li
           key={row}
           aria-hidden="true"
-          className="border-t border-line last:border-b"
+          className="project-card px-6 py-8 sm:px-8"
         >
-          <div className="py-7">
-            <div className="h-9 w-1/2 max-w-sm rounded bg-card" />
-            <div className="mt-3 h-4 w-2/3 max-w-md rounded bg-card" />
-          </div>
+          <div className="h-9 w-1/2 max-w-sm rounded-xl bg-white/10" />
+          <div className="mt-4 h-4 w-2/3 max-w-md rounded-full bg-white/10" />
         </li>
       ))}
     </>
@@ -38,17 +36,17 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-t border-line"
+      className="projects-section"
     >
-      <div className="container-x py-16 sm:py-24">
+      <div className="container-x reveal py-16 sm:py-24">
         <h2
           id="projects-heading"
-          className="font-serif text-4xl leading-tight text-ink sm:text-5xl"
+          className="font-serif text-4xl italic leading-tight text-ink sm:text-5xl"
         >
           Projects
         </h2>
 
-        <ul className="mt-10" aria-busy={isLoading || undefined}>
+        <ul className="mt-12 grid gap-5 sm:gap-6" aria-busy={isLoading || undefined}>
           {allProjects.map((project) => (
             <ProjectRow
               key={project.id}

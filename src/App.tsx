@@ -28,7 +28,7 @@ export default function App() {
           aria-label="Experience and education"
           className="border-t border-line"
         >
-          <div className="container-x grid gap-16 py-16 sm:py-24 md:grid-cols-2 md:gap-12 lg:gap-20">
+          <div className="container-x reveal grid gap-16 py-16 sm:py-24 md:grid-cols-2 md:gap-12 lg:gap-20">
             <div id="experience">
               <Timeline id="experience-col" title="Experience" items={experience} />
             </div>

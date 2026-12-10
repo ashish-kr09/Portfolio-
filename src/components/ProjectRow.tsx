@@ -12,7 +12,7 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
   const panelId = `project-panel-${project.id}`;
 
   return (
-    <li className="border-t border-line last:border-b">
+    <li className="project-card px-6 sm:px-8">
       <h3>
         <button
           type="button"
@@ -24,13 +24,13 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
         >
           <span className="min-w-0">
             <span
-              className={`block font-serif text-3xl leading-tight text-ink transition-all duration-300 motion-safe:group-hover:translate-x-2 group-hover:text-accent group-focus-visible:translate-x-2 group-focus-visible:text-accent sm:text-4xl ${
-                isOpen ? "text-accent" : ""
+              className={`block font-serif text-3xl leading-tight text-navy-ink transition-all duration-300 motion-safe:group-hover:translate-x-2 group-hover:text-navy-accent group-focus-visible:translate-x-2 group-focus-visible:text-navy-accent sm:text-4xl ${
+                isOpen ? "text-navy-accent" : ""
               }`}
             >
               {project.name}
             </span>
-            <span className="mt-1.5 block max-w-[65ch] text-sm leading-relaxed text-muted sm:text-base">
+            <span className="mt-1.5 block max-w-[65ch] text-sm leading-relaxed text-navy-muted sm:text-base">
               {project.stackLine}
             </span>
           </span>
@@ -38,8 +38,8 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
           {/* "+" rotates to "x" when open */}
           <span
             aria-hidden="true"
-            className={`shrink-0 font-serif text-3xl leading-none text-muted transition-all duration-300 group-hover:text-accent ${
-              isOpen ? "rotate-45 text-accent" : ""
+            className={`shrink-0 font-serif text-3xl leading-none text-navy-muted transition-all duration-300 group-hover:text-navy-accent ${
+              isOpen ? "rotate-45 text-navy-accent" : ""
             }`}
           >
             +
@@ -55,9 +55,9 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
         className="project-panel"
       >
         <div className="project-panel-inner">
-          <div className="max-w-[65ch] pb-8 pl-0 sm:pl-10">
+          <div className="max-w-[65ch] pb-8 pl-0">
             {project.summary && (
-              <p className="leading-relaxed text-ink">{project.summary}</p>
+              <p className="leading-relaxed text-navy-ink">{project.summary}</p>
             )}
 
             {project.bullets && project.bullets.length > 0 && (
@@ -65,9 +65,9 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
                 {project.bullets.map((bullet) => (
                   <li
                     key={bullet}
-                    className="flex gap-3 leading-relaxed text-muted"
+                    className="flex gap-3 leading-relaxed text-navy-muted"
                   >
-                    <span aria-hidden="true" className="shrink-0 text-accent">
+                    <span aria-hidden="true" className="shrink-0 text-navy-accent">
                       —
                     </span>
                     <span>{bullet}</span>
@@ -77,7 +77,7 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
             )}
 
             {project.isSynced && (
-              <p className="mt-4 text-sm text-muted">
+              <p className="mt-4 text-sm text-navy-muted">
                 {project.language ?? "Code"}
                 {typeof project.stars === "number" && (
                   <>
@@ -94,7 +94,7 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
                 target="_blank"
                 rel="noreferrer"
                 tabIndex={isOpen ? undefined : -1}
-                className="inline-flex items-center gap-1.5 font-semibold text-accent underline-offset-4 transition-colors hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-navy-accent underline-offset-4 transition-colors hover:underline"
               >
                 View code
                 <ArrowUpRightIcon />
