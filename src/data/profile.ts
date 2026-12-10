@@ -26,7 +26,7 @@ export const profile = {
   location: "Kolkata, West Bengal",
   locationShort: "Kolkata",
   heroSentence:
-    "Computer Science student in Kolkata. I build web apps with Python, React and a little machine learning.",
+    "I'm Ashish Kumar, a full stack developer and Computer Science student based in Kolkata, with a strong passion for building modern, user-focused web experiences. I'm highly skilled in frontend development, crafting clean, responsive and visually polished interfaces, and I'm comfortable working across the entire stack, from designing intuitive UIs to building reliable backends. I have a solid command of Python and the core programming languages, along with hands-on knowledge of machine learning, which lets me bring intelligent, data-driven features into the products I build. I enjoy turning ideas into real, working applications, and I'm always learning new technologies to write better code and deliver better results.",
   email: "bd8566987@gmail.com",
   githubUsername: "knightking18-kss",
   githubUrl: "https://github.com/knightking18-kss",
