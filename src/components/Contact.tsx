@@ -17,7 +17,7 @@ export function Contact() {
         <div className="contact-card fluted rounded-[2.5rem] px-6 py-12 sm:px-12 sm:py-16">
           <h2
             id="contact-heading"
-            className="font-serif text-5xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl"
+            className="font-serif text-[clamp(2.75rem,7vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink"
           >
             {"Let's build "}
             <span className="text-accent">something.</span>
