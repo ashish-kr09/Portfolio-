@@ -27,12 +27,18 @@
 
 :root,
 :root[data-theme="light"] {
-  --bg: #ffffff;
-  --ink: #0a0a0a;
-  --muted: #655e6e;
-  --line: #e2dcd0;
+  /* Canonical theme variables (light): off-white bg, near-black text,
+     lavender accents. --ink/--line/--card below are aliases kept so the
+     existing utilities keep resolving to the same values. */
+  --bg: #faf9fc;
+  --surface: #ffffff;
+  --text: #0a0a0a;
+  --muted: #5f5769;
+  --border: #e3ddf0;
   --accent: #5a48c8;
-  --card: #fbf8f2;
+  --ink: var(--text);
+  --line: var(--border);
+  --card: var(--surface);
   --on-accent: #ffffff;
   --glass: rgb(255 255 255 / 0.72);
   --glass-line: rgb(25 20 35 / 0.1);
@@ -46,12 +52,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0a0a;
-    --ink: #ffffff;
+    /* Canonical theme variables (dark): near-black bg, white text,
+       terracotta accents. */
+    --bg: #070709;
+    --surface: #15151c;
+    --text: #ffffff;
     --muted: #a79f98;
-    --line: #26262e;
+    --border: #26262e;
     --accent: #e8a37c;
-    --card: #15151c;
+    --ink: var(--text);
+    --line: var(--border);
+    --card: var(--surface);
     --on-accent: #221105;
     --glass: rgb(16 16 22 / 0.72);
     --glass-line: rgb(255 255 255 / 0.14);
@@ -66,12 +77,15 @@
 
 /* Explicit manual dark (must stay after the media query to win ties) */
 :root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --ink: #ffffff;
+  --bg: #070709;
+  --surface: #15151c;
+  --text: #ffffff;
   --muted: #a79f98;
-  --line: #26262e;
+  --border: #26262e;
   --accent: #e8a37c;
-  --card: #15151c;
+  --ink: var(--text);
+  --line: var(--border);
+  --card: var(--surface);
   --on-accent: #221105;
   --glass: rgb(16 16 22 / 0.72);
   --glass-line: rgb(255 255 255 / 0.14);
@@ -471,11 +485,26 @@ div[id] {
   }
 }
 
-/* Soft colour glows behind the project cards (frosted-glass backdrop) */
+/* Featured projects sit on a deep dark band in both themes, with soft
+   colour glows behind the frosted-glass cards. */
 .projects-section {
+  background-color: var(--band);
   background-image:
     radial-gradient(560px 320px at 12% 0%, var(--glow), transparent 60%),
-    radial-gradient(640px 380px at 92% 22%, var(--glow), transparent 60%);
+    radial-gradient(640px 380px at 92% 22%, var(--glow), transparent 60%),
+    linear-gradient(180deg, #0b0b10 0%, var(--band) 38%);
+  color: var(--band-ink);
+}
+
+/* Section-header band: a compact ribbed-glass header (lavender in light
+   mode, terracotta in dark mode) framing a section's heading. Pair with
+   the .fluted class, which supplies the gradient + ribbing. */
+.section-band {
+  border: 1px solid var(--glass-line);
+  border-radius: 1.75rem;
+  box-shadow: 0 24px 56px -28px rgb(7 7 12 / 0.45);
+  padding:
+    clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.75rem);
 }
 
 /* ------------------------------------------------------------------ */

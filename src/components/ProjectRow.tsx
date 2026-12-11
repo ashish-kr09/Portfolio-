@@ -24,7 +24,7 @@ export function ProjectRow({ project, isOpen, onToggle }: ProjectRowProps) {
         >
           <span className="min-w-0">
             <span
-              className={`block font-serif text-3xl font-bold leading-[1.15] tracking-[-0.01em] text-navy-ink transition-all duration-300 motion-safe:group-hover:translate-x-2 group-hover:text-navy-accent group-focus-visible:translate-x-2 group-focus-visible:text-navy-accent sm:text-4xl ${
+              className={`block font-serif text-[clamp(1.6rem,3vw,2.25rem)] font-bold leading-[1.12] tracking-[-0.02em] text-navy-ink transition-all duration-300 motion-safe:group-hover:translate-x-2 group-hover:text-navy-accent group-focus-visible:translate-x-2 group-focus-visible:text-navy-accent ${
                 isOpen ? "text-navy-accent" : ""
               }`}
             >

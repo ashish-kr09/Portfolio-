@@ -39,14 +39,16 @@ export function Projects() {
       className="projects-section"
     >
       <div className="container-x reveal py-16 sm:py-24">
-        <h2
-          id="projects-heading"
-          className="font-serif text-4xl font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl"
-        >
-          Projects
-        </h2>
+        <div className="section-band fluted">
+          <h2
+            id="projects-heading"
+            className="font-serif text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink"
+          >
+            Projects
+          </h2>
+        </div>
 
-        <ul className="mt-12 grid gap-5 sm:gap-6" aria-busy={isLoading || undefined}>
+        <ul className="mt-10 grid gap-5 sm:mt-12 sm:gap-6" aria-busy={isLoading || undefined}>
           {allProjects.map((project) => (
             <ProjectRow
               key={project.id}
