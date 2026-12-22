@@ -23,6 +23,7 @@
   --navy-muted: #9aa7c7;
   --navy-line: rgb(169 188 255 / 0.22);
   --navy-accent: #a9bcff;
+  --depth: color-mix(in srgb, var(--accent) 45%, var(--bg));
 }
 
 :root,
@@ -417,11 +418,14 @@ div[id] {
 }
 
 .hero-band {
+  position: relative;
   margin: 10px 10px 0;
   border: 1px solid var(--glass-line);
   border-radius: 2rem;
 }
 .hero-inner {
+  position: relative;
+  z-index: 1;
   padding-top: clamp(7rem, 13vw, 10.5rem);
 }
 @media (max-width: 640px) {
@@ -433,7 +437,7 @@ div[id] {
 
 .contact-card {
   border: 1px solid var(--glass-line);
-  box-shadow: 0 24px 56px -28px rgb(7 7 12 / 0.35);
+  box-shadow: 0 12px 0 var(--line), 0 30px 45px rgb(0 0 0 / 0.25);
 }
 /* Softer ribbing on the contact card than the hero */
 .contact-card::before {
@@ -508,17 +512,64 @@ div[id] {
 }
 
 /* ------------------------------------------------------------------ */
+/* 3D depth, hover lift + pointer tilt (--rx / --ry set by useTilt)   */
+/* ------------------------------------------------------------------ */
+.project-card,
+.contact-card,
+.section-band,
+.hero-inner h1,
+img {
+  transform: perspective(900px) translateY(var(--lift, 0px)) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+}
+
+h1,
+h2,
+h3 button span.font-serif {
+  text-shadow:
+    1px 1px 0 var(--depth),
+    2px 2px 0 var(--depth),
+    3px 3px 0 var(--depth),
+    4px 4px 0 var(--depth),
+    5px 5px 0 var(--depth),
+    10px 14px 20px rgb(0 0 0 / 0.3);
+}
+
+a.rounded-full,
+.btn-3d {
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 55%, black);
+}
+a.rounded-full:active,
+.btn-3d:active {
+  translate: 0 4px;
+  box-shadow: 0 1px 0 black;
+}
+
+.field-3d {
+  box-shadow: inset 0 3px 7px rgb(0 0 0 / 0.18);
+}
+.field-3d:focus-visible {
+  border-radius: 1rem;
+  outline-offset: 2px;
+}
+
+img {
+  box-shadow: 0 12px 0 var(--line), 0 30px 45px rgb(0 0 0 / 0.25);
+}
+
+/* ------------------------------------------------------------------ */
 /* Project cards — frosted midnight-navy glass with a hover lift      */
 /* ------------------------------------------------------------------ */
 .project-card {
+  --depth: #34427a;
   border: 1px solid var(--navy-line);
   border-radius: 1.75rem;
   background-image: linear-gradient(165deg, var(--navy-1) 0%, var(--navy-2) 72%);
-  box-shadow:
-    0 18px 40px -18px rgb(7 7 12 / 0.35),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  box-shadow: 0 10px 0 #050915, 0 28px 40px rgb(0 0 0 / 0.35);
   transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s ease-out,
     box-shadow 0.35s ease,
     border-color 0.35s ease;
 }
@@ -527,11 +578,9 @@ div[id] {
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-card:hover {
-    transform: translateY(-4px);
+    --lift: -8px;
     border-color: rgb(169 188 255 / 0.45);
-    box-shadow:
-      0 30px 56px -20px rgb(7 7 12 / 0.5),
-      inset 0 1px 0 rgb(255 255 255 / 0.1);
+    box-shadow: 0 10px 0 #050915, 0 34px 50px rgb(0 0 0 / 0.48);
   }
 }
 
@@ -567,11 +616,9 @@ div[id] {
 .hero-line {
   display: block;
   overflow: hidden;
-  /* room for the italic overhang + serif descenders so nothing clips */
-  padding-right: 0.12em;
-  margin-right: -0.12em;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  /* room for the italic overhang, descenders and 3D text shadow */
+  padding: 0 0.3em 0.25em 0.25em;
+  margin: 0 -0.3em -0.25em -0.25em;
 }
 
 .hero-word {
@@ -637,5 +684,79 @@ div[id] {
   }
   html {
     scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Decorative 3D cubes drifting behind the hero                       */
+/* ------------------------------------------------------------------ */
+.cubes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 800px;
+}
+.cube {
+  --s: 90px;
+  position: absolute;
+  top: 18%;
+  right: 10%;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  animation: spin 18s linear infinite;
+}
+.cube:nth-child(2) {
+  --s: 55px;
+  top: 62%;
+  right: 26%;
+  animation-duration: 13s;
+}
+.cube:nth-child(3) {
+  --s: 36px;
+  top: 30%;
+  right: 36%;
+  animation-duration: 9s;
+}
+.cube span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.cube span:nth-child(1) {
+  transform: translateZ(calc(var(--s) / 2));
+}
+.cube span:nth-child(2) {
+  transform: rotateY(180deg) translateZ(calc(var(--s) / 2));
+}
+.cube span:nth-child(3) {
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+}
+.cube span:nth-child(4) {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) / 2));
+}
+.cube span:nth-child(5) {
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+.cube span:nth-child(6) {
+  transform: rotateX(-90deg) translateZ(calc(var(--s) / 2));
+}
+@keyframes spin {
+  to {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+@media (max-width: 640px) {
+  .cubes {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    animation: none;
+    transform: rotateX(-20deg) rotateY(30deg);
   }
 }

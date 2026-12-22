@@ -7,9 +7,11 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { education, experience } from "./data/profile";
 import { useTheme } from "./hooks/useTheme";
+import { useTilt } from "./hooks/useTilt";
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
+  useTilt();
 
   return (
     <div id="top" className="min-h-screen bg-bg font-sans text-ink antialiased">

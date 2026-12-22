@@ -30,8 +30,12 @@ just to change words:
 | `src/data/profile.ts` | Name, hero sentence, email, GitHub username, experience, education, skills, LinkedIn / resume URLs |
 | `src/data/projects.ts` | The three featured projects (name, one-line stack description, bullets, repo URL) |
 
-Components (`src/components/`): `Header`, `Hero`, `ProjectRow`, `Projects`,
-`Timeline`, `SkillList`, `Contact`, `Footer`.
+Components (`src/components/`): `Header`, `Hero`, `Cubes`, `ProjectRow`,
+`Projects`, `Timeline`, `SkillList`, `Contact`, `Footer`.
+
+Serverless endpoints (`api/`): `github.ts` (GET `/api/github`) and
+`contact.ts` (POST `/api/contact`). They run automatically on Vercel, and
+`npm run dev` serves them locally through a small Vite middleware plugin.
 
 Things worth knowing:
 
@@ -43,16 +47,23 @@ Things worth knowing:
   (`--bg`, `--ink`, `--muted`, `--line`, `--accent`, `--card`) for both
   light and dark. Change them there and Tailwind utilities follow.
 - **Motion** is deliberately minimal: the hero name rising from a mask on
-  page load, and hover/click responses (project rows, links, buttons).
-  Everything is disabled under `prefers-reduced-motion`.
-- **GitHub auto-sync**: on load the site fetches your public repos from
-  `https://api.github.com/users/knightking18-kss/repos`, skips forks and
-  the three featured projects, and appends the rest as extra project rows
-  (prettified name, description, language, stars, "View code" link).
-  Results are cached in `sessionStorage` for the tab session, and any
-  failure silently falls back to the static list. To raise the GitHub API
-  rate limit, copy `.env.example` to `.env` and set `VITE_GITHUB_TOKEN`
-  (a token with no scopes is enough; **never commit `.env`**).
+  page load, drifting 3D cubes behind the hero, a subtle pointer-driven
+  tilt on cards/headings, and hover/click responses (project rows, links,
+  3D-press buttons). Everything is disabled under `prefers-reduced-motion`.
+- **GitHub auto-sync**: on load the site asks `/api/github` for your public
+  repos (server-side proxy with edge caching and an optional `GITHUB_TOKEN`).
+  If the API isn't available (e.g. GitHub Pages), it falls back to fetching
+  `https://api.github.com/users/knightking18-kss/repos` directly. Forks and
+  the three featured projects are skipped, and the rest are appended as
+  extra project rows (prettified name, description, language, stars, "View
+  code" link). Results are cached in `sessionStorage` for the tab session,
+  and any failure silently falls back to the static list.
+- **Contact form**: the form in `Contact` posts to `/api/contact`, which
+  validates the fields (with a hidden honeypot spam trap) and sends the
+  message through [Resend](https://resend.com). Copy `.env.example` to
+  `.env` and set `RESEND_API_KEY` and `CONTACT_TO`. On static hosts without
+  serverless functions the form shows a fallback message pointing to the
+  direct email link. **Never commit `.env`**.
 
 ## Before you deploy — replace these
 
@@ -80,8 +91,10 @@ relative base (`./`), so it works from a domain root or a sub-path.
 1. Import the repo at [vercel.com](https://vercel.com/new).
 2. Framework preset: **Vite**. Build command `npm run build`, output
    directory `dist` (both auto-detected).
-3. Optional: add `VITE_GITHUB_TOKEN` in Project Settings → Environment
-   Variables.
+3. Add environment variables in Project Settings → Environment Variables:
+   `GITHUB_TOKEN` (optional, for `/api/github`), `RESEND_API_KEY` and
+   `CONTACT_TO` (for the contact form). `GITHUB_USER` is optional and
+   defaults to `ashish-kr09`.
 4. Deploy. To use your own domain, Project Settings → Domains.
 
 ### Netlify
@@ -89,8 +102,13 @@ relative base (`./`), so it works from a domain root or a sub-path.
 1. New site from Git → pick this repo.
 2. Build command `npm run build`, publish directory `dist`.
 3. Optional: Site settings → Environment variables →
-   `VITE_GITHUB_TOKEN`.
+   `VITE_GITHUB_TOKEN` (for GitHub sync on static hosting).
 4. Deploy. Custom domains under Domain settings.
+
+> Netlify and GitHub Pages don't run the Vercel functions in `api/`. The
+> GitHub sync falls back to the direct public API, and the contact form
+> asks visitors to email you directly. For the Resend form on those hosts,
+> port `api/contact.ts` to a Netlify Function or similar.
 
 ### GitHub Pages
 
