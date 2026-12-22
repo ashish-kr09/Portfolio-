@@ -1,4 +1,5 @@
 import { profile } from "../data/profile";
+import { Cubes } from "./Cubes";
 import { GithubIcon, LinkedInIcon, MailIcon } from "./icons";
 
 const buttonBase =
@@ -9,6 +10,7 @@ const buttonSecondary = `${buttonBase} border border-ink/20 bg-white/10 text-ink
 export function Hero() {
   return (
     <section aria-labelledby="hero-name" className="hero-band fluted">
+      <Cubes />
       <div className="container-x hero-inner">
       <h1
         id="hero-name"

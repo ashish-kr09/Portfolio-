@@ -53,6 +53,33 @@ function writeCache(projects: Project[]): void {
 }
 
 /**
+ * Prefer the `/api/github` serverless proxy (keeps tokens server-side and
+ * caches responses at the edge). If it isn't reachable — e.g. static
+ * hosting like GitHub Pages — fall back to the public GitHub API directly.
+ */
+async function fetchRepos(signal: AbortSignal): Promise<GithubRepo[]> {
+  try {
+    const res = await fetch(new URL("api/github", document.baseURI), { signal });
+    const type = res.headers.get("content-type") ?? "";
+    if (res.ok && type.includes("application/json")) {
+      return (await res.json()) as GithubRepo[];
+    }
+  } catch (err) {
+    if (signal.aborted) throw err;
+  }
+
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+  };
+  const token = import.meta.env.VITE_GITHUB_TOKEN;
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const res = await fetch(API_URL, { headers, signal });
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  return (await res.json()) as GithubRepo[];
+}
+
+/**
  * Fetches public repos (forks skipped) that are not already in the static
  * list, prettifies them into Project rows, and caches the result in
  * sessionStorage. Any failure falls back silently to the static list.
@@ -66,17 +93,7 @@ export function useGithubProjects(): { synced: Project[]; isLoading: boolean } {
 
     const controller = new AbortController();
 
-    const headers: Record<string, string> = {
-      Accept: "application/vnd.github+json",
-    };
-    const token = import.meta.env.VITE_GITHUB_TOKEN;
-    if (token) headers.Authorization = `Bearer ${token}`;
-
-    fetch(API_URL, { headers, signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-        return res.json() as Promise<GithubRepo[]>;
-      })
+    fetchRepos(controller.signal)
       .then((repos) => {
         if (controller.signal.aborted) return;
         const extra: Project[] = repos
