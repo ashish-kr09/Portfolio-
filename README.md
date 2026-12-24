@@ -1,9 +1,32 @@
 # Ashish Kumar — Portfolio
 
-A single-page personal portfolio for **Ashish Kumar**, a Computer Science
-student in Kolkata. Editorial and quiet by design: one huge serif name in
-the hero, everything else restrained. Built with Vite + React + TypeScript
-+ Tailwind CSS. No animation libraries — CSS transitions and keyframes only.
+An interactive **3D wireframe corridor portfolio** for **Ashish Kumar**, a
+full stack developer and Computer Science student in Kolkata. Scroll or drag
+to walk an endless vaulted WebGL gallery; each glowing panel is a live GLSL
+artwork for a project, profile section or GitHub repository. Click a piece to
+open its detail drawer with animated artwork and specs. Built with Vite +
+React + TypeScript + Tailwind CSS, and a zero-dependency WebGL engine
+(`src/corridor/engine.ts`, ported from the NULL SIGNAL corridor design).
+
+## The corridor experience
+
+- **3D wireframe corridor** — a vaulted gallery rendered with raw WebGL:
+  looping depth rings, longitudinal rails, depth fog, and mouse parallax.
+- **Live artwork panels** — six animated fragment shaders (solar afterglow,
+  coral drift, violet aurora, cyan caustics, amber striations, magenta waves)
+  rendered straight onto perspective-correct 3D quads with glow halos.
+- **Six curated pieces + GitHub repos** — GroceryMart, MSM Entertainment,
+  Receipt OCR, The Journey (experience & education), Toolkit (skills) and
+  Let's Build (contact). Public GitHub repos sync in automatically as extra
+  corridor pieces.
+- **Full HUD & overlays** — right-edge depth ruler with jump-to-piece ticks,
+  active-piece caption, custom hover cursor, numbered Index with filters,
+  Detail drawer with prev/next + "View code on GitHub", and a Contact
+  overlay wired to the real `/api/contact` endpoint.
+- **Dark / light themes** — the WebGL background, wireframe and panels
+  crossfade live when the theme changes (`T` shortcut).
+- **Controls** — scroll / drag / `↑` `↓` to walk, click or `Enter` to open,
+  `I` index, `C` contact, `Esc` close, `←` `→` browse pieces in the drawer.
 
 ## Run it locally
 
@@ -27,11 +50,17 @@ just to change words:
 
 | File | What to edit |
 | --- | --- |
-| `src/data/profile.ts` | Name, hero sentence, email, GitHub username, experience, education, skills, LinkedIn / resume URLs |
-| `src/data/projects.ts` | The three featured projects (name, one-line stack description, bullets, repo URL) |
+| `src/data/profile.ts` | Name, bio, email, GitHub username, experience, education, skills, LinkedIn / resume URLs |
+| `src/data/projects.ts` | The three hand-written projects (name, stack line, summary, bullets, repo URL) |
+| `src/data/corridor.ts` | Corridor copy, palettes, shader modes, 3D placements and specs for each piece |
+| `src/corridor/engine.ts` | WebGL wireframe corridor engine, GLSL shaders, hit-testing, detail renderer |
+| `src/corridor.css` | Corridor HUD, overlays, themes and responsive styles |
 
-Components (`src/components/`): `Header`, `Hero`, `Cubes`, `ProjectRow`,
-`Projects`, `Timeline`, `SkillList`, `Contact`, `Footer`.
+Components: `CorridorPortfolio` (canvas + HUD + state), `CorridorIndexOverlay`,
+`CorridorDetailOverlay`, `CorridorContactOverlay`. The previous editorial
+sections (`Header`, `Hero`, `Projects`, `Timeline`, `SkillList`, `Contact`,
+`Footer`) are still in `src/components/` but are no longer mounted by
+`App.tsx`.
 
 Serverless endpoints (`api/`): `github.ts` (GET `/api/github`) and
 `contact.ts` (POST `/api/contact`). They run automatically on Vercel, and
@@ -40,30 +69,32 @@ Serverless endpoints (`api/`): `github.ts` (GET `/api/github`) and
 Things worth knowing:
 
 - **Theme** follows the device (`prefers-color-scheme`) and can be toggled
-  manually in the header. The manual choice persists in `localStorage`
-  under the key `ashish-theme` and is applied before first paint
-  (inline script in `index.html`) so there's no flash of wrong theme.
-- **Palette** is defined as CSS variables at the top of `src/index.css`
-  (`--bg`, `--ink`, `--muted`, `--line`, `--accent`, `--card`) for both
-  light and dark. Change them there and Tailwind utilities follow.
-- **Motion** is deliberately minimal: the hero name rising from a mask on
-  page load, drifting 3D cubes behind the hero, a subtle pointer-driven
-  tilt on cards/headings, and hover/click responses (project rows, links,
-  3D-press buttons). Everything is disabled under `prefers-reduced-motion`.
+  manually with the HUD button or `T`. The manual choice persists in
+  `localStorage` under the key `ashish-theme` and is applied before first
+  paint (inline script in `index.html`) so there's no flash of wrong theme.
+  The WebGL background crossfades between `#050506` and `#f1f0ec`.
+- **Corridor palette** lives in `src/corridor.css` as `--c-*` variables
+  scoped to `.corridor-app` for both light and dark themes. The old
+  editorial palette in `src/index.css` (`--bg`, `--ink`, `--muted`, …) is
+  untouched.
+- **Motion** is the centrepiece: an inertial WebGL camera, live shader
+  panels, animated hover cursor, depth-fog rails, overlay transitions and a
+  caption swap animation. All CSS animation/transition durations are
+  collapsed under `prefers-reduced-motion`.
 - **GitHub auto-sync**: on load the site asks `/api/github` for your public
   repos (server-side proxy with edge caching and an optional `GITHUB_TOKEN`).
   If the API isn't available (e.g. GitHub Pages), it falls back to fetching
   `https://api.github.com/users/knightking18-kss/repos` directly. Forks and
   the three featured projects are skipped, and the rest are appended as
-  extra project rows (prettified name, description, language, stars, "View
-  code" link). Results are cached in `sessionStorage` for the tab session,
-  and any failure silently falls back to the static list.
-- **Contact form**: the form in `Contact` posts to `/api/contact`, which
-  validates the fields (with a hidden honeypot spam trap) and sends the
-  message through [Resend](https://resend.com). Copy `.env.example` to
-  `.env` and set `RESEND_API_KEY` and `CONTACT_TO`. On static hosts without
-  serverless functions the form shows a fallback message pointing to the
-  direct email link. **Never commit `.env`**.
+  extra corridor pieces (prettified name, description, language, stars,
+  "View code" link). Results are cached in `sessionStorage` for the tab
+  session, and any failure silently falls back to the six curated pieces.
+- **Contact form**: the form in the Contact overlay (`C`) posts to
+  `/api/contact`, which validates the fields (with a hidden honeypot spam
+  trap) and sends the message through [Resend](https://resend.com). Copy
+  `.env.example` to `.env` and set `RESEND_API_KEY` and `CONTACT_TO`. On
+  static hosts without serverless functions the form shows a fallback
+  message pointing to the direct email link. **Never commit `.env`**.
 
 ## Before you deploy — replace these
 
@@ -127,9 +158,11 @@ changes.
 
 ## Accessibility notes
 
-Semantic landmarks (`header`, `nav`, `main`, `footer`), a skip link,
-visible `:focus-visible` outlines, AA-contrast palette in both themes,
-real `<button aria-expanded aria-controls>` accordion rows, a skeleton
-loading state with `role="status"`, and full `prefers-reduced-motion`
-support. Collapsed project panels leave the tab order via delayed
-`visibility` so keyboard users never land on hidden links.
+Semantic HUD landmarks, `aria-label` / `aria-expanded` / `aria-controls`
+on the pill controls, `role="dialog" aria-modal="true"` overlays with
+`aria-labelledby`, `aria-current` on the active depth-ruler tick, a
+`role="status"` / `role="alert"` contact form status, a WebGL fallback
+message with a direct email link, visible `:focus-visible` outlines, and
+`prefers-reduced-motion` support for CSS motion. The overlay sheets are
+keyboard scrollable and all controls work with `Tab` / `Enter` / `Space`
+and the documented shortcuts.
