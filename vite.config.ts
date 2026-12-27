@@ -1,11 +1,8 @@
-import { fileURLToPath, URL } from "node:url";
 import { defineConfig, loadEnv, type Plugin } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
 
 /**
- * Serves the Vercel functions in /api during `npm run dev`, so the GitHub
- * proxy and contact form work locally without needing `vercel dev`.
+ * Serves the Vercel functions in /api during `npm run dev`, so the contact
+ * form works locally without needing `vercel dev`.
  */
 function apiDevPlugin(): Plugin {
   const routes: Record<string, string> = {
@@ -87,11 +84,6 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: "./",
-    plugins: [react(), tailwindcss(), apiDevPlugin()],
-    resolve: {
-      alias: {
-        "@": fileURLToPath(new URL("./src", import.meta.url)),
-      },
-    },
+    plugins: [apiDevPlugin()],
   };
 });

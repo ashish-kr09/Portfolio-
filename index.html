@@ -3,61 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05050a" />
     <title>Ashish Kumar — Full Stack Developer &amp; CS Student in Kolkata</title>
     <meta
       name="description"
-      content="I'm Ashish Kumar, a full stack developer and Computer Science student based in Kolkata, with a strong passion for building modern, user-focused web experiences. I'm highly skilled in frontend development, crafting clean, responsive and visually polished interfaces, and I'm comfortable working across the entire stack, from designing intuitive UIs to building reliable backends. I have a solid command of Python and the core programming languages, along with hands-on knowledge of machine learning, which lets me bring intelligent, data-driven features into the products I build. I enjoy turning ideas into real, working applications, and I'm always learning new technologies to write better code and deliver better results."
+      content="Portfolio of Ashish Kumar — a full stack developer and Computer Science student in Kolkata, building clean, responsive web apps and practical AI/ML tools. Explore GroceryMart, MSM Entertainment and Receipt OCR."
     />
     <meta name="author" content="Ashish Kumar" />
+    <meta
+      name="keywords"
+      content="Ashish Kumar, full stack developer, React developer, Python developer, CS student Kolkata, Techno India University, portfolio, GroceryMart, Receipt OCR"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ashish Kumar — Computer Science Student in Kolkata" />
+    <meta property="og:title" content="Ashish Kumar — Full Stack Developer &amp; CS Student" />
     <meta
       property="og:description"
-      content="I'm Ashish Kumar, a full stack developer and Computer Science student based in Kolkata, with a strong passion for building modern, user-focused web experiences. I'm highly skilled in frontend development, crafting clean, responsive and visually polished interfaces, and I'm comfortable working across the entire stack, from designing intuitive UIs to building reliable backends. I have a solid command of Python and the core programming languages, along with hands-on knowledge of machine learning, which lets me bring intelligent, data-driven features into the products I build. I enjoy turning ideas into real, working applications, and I'm always learning new technologies to write better code and deliver better results."
+      content="Clean, responsive web apps and practical AI/ML tools — built by Ashish Kumar in Kolkata."
     />
-    <!-- TODO: replace with your deployed URL -->
     <meta property="og:url" content="https://ashish-kumar.vercel.app/" />
-    <!-- TODO: add a 1200x630 share image to /public and point this at it -->
     <meta property="og:image" content="./og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ashish Kumar — Computer Science Student in Kolkata" />
+    <meta name="twitter:title" content="Ashish Kumar — Full Stack Developer &amp; CS Student" />
     <meta
       name="twitter:description"
-      content="I'm Ashish Kumar, a full stack developer and Computer Science student based in Kolkata, with a strong passion for building modern, user-focused web experiences. I'm highly skilled in frontend development, crafting clean, responsive and visually polished interfaces, and I'm comfortable working across the entire stack, from designing intuitive UIs to building reliable backends. I have a solid command of Python and the core programming languages, along with hands-on knowledge of machine learning, which lets me bring intelligent, data-driven features into the products I build. I enjoy turning ideas into real, working applications, and I'm always learning new technologies to write better code and deliver better results."
+      content="Clean, responsive web apps and practical AI/ML tools — built by Ashish Kumar in Kolkata."
     />
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f1f0ec" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050506" />
 
-    <!-- Fonts -->
+    <!-- Fonts: Mona Sans (GitHub's geometric grotesk) + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mona+Sans:wdth,wght@75..125,400..800&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Apply the saved theme before first paint, so there is no flash.
-         Falls back to the device preference when nothing is saved. -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('ashish-theme');
-          if (saved === 'light' || saved === 'dark') {
-            document.documentElement.dataset.theme = saved;
-          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.dataset.theme = 'dark';
-          } else {
-            document.documentElement.dataset.theme = 'light';
-          }
-        } catch (e) {
-          /* localStorage unavailable — CSS media query still applies */
-        }
-      })();
-    </script>
+    <link rel="stylesheet" href="./styles.css" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -65,7 +48,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ashish Kumar",
-        "description": "I'm Ashish Kumar, a full stack developer and Computer Science student based in Kolkata, with a strong passion for building modern, user-focused web experiences. I'm highly skilled in frontend development, crafting clean, responsive and visually polished interfaces, and I'm comfortable working across the entire stack, from designing intuitive UIs to building reliable backends. I have a solid command of Python and the core programming languages, along with hands-on knowledge of machine learning, which lets me bring intelligent, data-driven features into the products I build. I enjoy turning ideas into real, working applications, and I'm always learning new technologies to write better code and deliver better results.",
+        "jobTitle": "Full Stack Developer & Computer Science Student",
+        "description": "Full stack developer and Computer Science student in Kolkata, building clean, responsive web apps and practical AI/ML tools.",
         "email": "mailto:bd8566987@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -77,13 +61,714 @@
           "@type": "CollegeOrUniversity",
           "name": "Techno India University"
         },
-        "knowsAbout": ["Python", "C", "React", "Machine Learning", "SQL", "Data Structures and Algorithms"],
-        "sameAs": ["https://github.com/knightking18-kss"]
+        "knowsAbout": ["React", "Vite", "JavaScript", "Python", "C", "SQL", "DBMS", "Pandas", "NumPy", "Machine Learning", "Data Structures and Algorithms"],
+        "sameAs": [
+          "https://github.com/knightking18-kss",
+          "https://www.linkedin.com/in/ashish-kumar-a720b7323"
+        ]
       }
     </script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Ambient scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ================= GLOBAL TOP HEADER ================= -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a href="#top" class="brand-link" aria-label="Ashish Kumar — back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M9.4 9.2 6.8 12l2.6 2.8M14.6 9.2 17.2 12l-2.6 2.8M13.1 8.4l-2.2 7.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name" data-bind="brand.name">Ashish Kumar</span>
+        </a>
+
+        <nav class="top-nav" aria-label="Primary navigation">
+          <a href="#systems">Projects</a>
+          <a href="#ai-lab">AI Lab</a>
+          <a href="#security">Workflow</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="search-trigger" id="searchTrigger" type="button" aria-label="Search portfolio">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span class="search-placeholder">Search portfolio</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="btn-ghost-sm" type="button" data-open-modal="contact">Email</button>
+          <button class="btn-outline-sm" type="button" data-open-modal="contact">Let's talk</button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile slide-down drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <a href="#systems">Projects</a>
+        <a href="#ai-lab">AI Lab</a>
+        <a href="#security">Workflow</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn-primary-pill" type="button" data-open-modal="contact">Let's talk</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ================= HERO SECTION (DARK COSMIC VIOLET) ================= -->
+      <section class="hero" id="overview">
+        <!-- Radial nebula + animated isometric circuit grid -->
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-aura"></div>
+          <div class="hero-aura-secondary"></div>
+          <svg class="hero-circuits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="circuitViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8957e5" stop-opacity="0" />
+                <stop offset="45%" stop-color="#a855f7" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="circuitPink" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ec4899" stop-opacity="0" />
+                <stop offset="50%" stop-color="#c084fc" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Static isometric hairline lattice -->
+            <g stroke="rgba(168, 130, 255, 0.14)" stroke-width="1" fill="none">
+              <path d="M720 610 L360 820 M720 610 L1080 820 M720 430 L180 740 M720 430 L1260 740" />
+              <path d="M520 510 L260 360 L120 440" />
+              <path d="M920 510 L1180 360 L1320 440" />
+              <path d="M480 650 L290 540 L180 600" />
+              <path d="M960 650 L1150 540 L1260 600" />
+              <path d="M400 720 L400 590 L520 520" />
+              <path d="M1040 720 L1040 590 L920 520" />
+            </g>
+            <!-- Animated pulse paths -->
+            <g fill="none" stroke-width="1.6" class="circuit-pulses">
+              <path stroke="url(#circuitViolet)" d="M520 510 L260 360 L120 440" />
+              <path stroke="url(#circuitPink)" d="M920 510 L1180 360 L1320 440" />
+              <path stroke="url(#circuitViolet)" d="M480 650 L290 540 L180 600" />
+              <path stroke="url(#circuitPink)" d="M960 650 L1150 540 L1260 600" />
+            </g>
+          </svg>
+          <div class="hero-noise"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="availability-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-bind="brand.availability">Open to internships &amp; student projects</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span data-bind="hero.titleLine1">The Full-Stack</span><br />
+            <span data-bind="hero.titleLine2">Developer &amp; Builder.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal" data-bind="hero.subtitle">
+            I'm Ashish Kumar — a full stack developer and Computer Science student in Kolkata, building clean, responsive web apps and practical AI/ML tools.
+          </p>
+
+          <div class="hero-cta-group reveal">
+            <a href="#systems" class="btn-primary-light">
+              <span data-bind="hero.primaryCta">Explore my work</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn-outline-dark" data-open-modal="contact">
+              <span data-bind="hero.secondaryCta">Contact me</span>
+            </button>
+          </div>
+
+          <!-- Centerpiece 3D Isometric Stacked Monolith -->
+          <div class="iso-stage reveal" id="isoStage" aria-label="Interactive 3D stack of Ashish's core skills">
+            <div class="iso-viewport">
+              <div class="iso-pedestal" aria-hidden="true"></div>
+              <div class="iso-stack" id="isoStack">
+                <!-- Layer 4 (Bottom): Applied AI / ML (Cyan) -->
+                <div class="iso-layer layer-ai" data-layer="ai" role="button" tabindex="0" aria-label="Inspect Applied AI and ML layer">
+                  <div class="iso-slab">
+                    <div class="iso-slab-rim"></div>
+                    <span class="iso-slab-glyph" data-layer-glyph="ai">AI</span>
+                  </div>
+                </div>
+
+                <!-- Layer 3: Data & Backend (Cobalt) -->
+                <div class="iso-layer layer-security" data-layer="security" role="button" tabindex="0" aria-label="Inspect Data and Backend layer">
+                  <div class="iso-slab">
+                    <div class="iso-slab-rim"></div>
+                    <span class="iso-slab-glyph" data-layer-glyph="security">DB</span>
+                  </div>
+                </div>
+
+                <!-- Layer 2: Full-Stack Apps (Purple) -->
+                <div class="iso-layer layer-productivity" data-layer="productivity" role="button" tabindex="0" aria-label="Inspect Full-Stack Apps layer">
+                  <div class="iso-slab">
+                    <div class="iso-slab-rim"></div>
+                    <span class="iso-slab-glyph" data-layer-glyph="productivity">FS</span>
+                  </div>
+                </div>
+
+                <!-- Layer 1: Frontend & UI (Pink) -->
+                <div class="iso-layer layer-collaboration" data-layer="collaboration" role="button" tabindex="0" aria-label="Inspect Frontend and UI layer">
+                  <div class="iso-slab">
+                    <div class="iso-slab-rim"></div>
+                    <svg class="iso-branch-icon" viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                      <path d="M3 9h18M8 9v11" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Top Cap: Dark Violet Monolith with Glowing Halo Emblem -->
+                <div class="iso-layer layer-cap" data-layer="cap" role="button" tabindex="0" aria-label="Toggle exploded architecture stack">
+                  <div class="iso-cap-face">
+                    <div class="cap-glow-disc">
+                      <div class="cap-core-emblem">
+                        <svg viewBox="0 0 48 48" width="50" height="50" fill="none" aria-hidden="true">
+                          <path d="M18 16 10 24l8 8M30 16l8 8-8 8M26.5 13.5l-5 21" stroke="#0c081a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="cap-shine"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Crisp 2D screen-space callouts shown when exploded -->
+              <div class="iso-callouts-overlay" aria-label="Skill layers">
+                <button type="button" class="overlay-callout oc-collab" data-select-layer="collaboration">
+                  <span class="oc-text"><strong data-callout-label="collaboration">Frontend &amp; UI</strong><small data-callout-detail="collaboration">Responsive interfaces &amp; motion</small></span>
+                  <span class="oc-line" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="overlay-callout oc-prod" data-select-layer="productivity">
+                  <span class="oc-line" aria-hidden="true"></span>
+                  <span class="oc-text"><strong data-callout-label="productivity">Full-Stack Apps</strong><small data-callout-detail="productivity">React, Vite &amp; JavaScript</small></span>
+                </button>
+                <button type="button" class="overlay-callout oc-sec" data-select-layer="security">
+                  <span class="oc-text"><strong data-callout-label="security">Data &amp; Backend</strong><small data-callout-detail="security">SQL, DBMS &amp; validation</small></span>
+                  <span class="oc-line" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="overlay-callout oc-ai" data-select-layer="ai">
+                  <span class="oc-line" aria-hidden="true"></span>
+                  <span class="oc-text"><strong data-callout-label="ai">Applied AI / ML</strong><small data-callout-detail="ai">OCR, Pandas &amp; Ollama</small></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="iso-controls">
+              <button type="button" class="iso-toggle-btn" id="isoToggleBtn" aria-pressed="false">
+                <span class="iso-toggle-icon" aria-hidden="true">⬡</span>
+                <span id="isoToggleLabel">Explode stack layers</span>
+              </button>
+              <span class="iso-hint">Hover to tilt • Click layers to inspect</span>
+            </div>
+
+            <div class="iso-active-readout" id="isoReadout" role="status" aria-live="polite">
+              <span class="readout-dot" id="readoutDot"></span>
+              <span id="readoutText">Core Stack — Frontend craft, full-stack apps, data, and applied AI under one roof.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FLOATING STICKY GLASSMORPHIC SUB-NAV ================= -->
+      <div class="subnav-wrapper" id="subnavWrapper">
+        <nav class="floating-subnav" aria-label="Section navigation">
+          <div class="subnav-tabs" role="tablist">
+            <a href="#systems" class="subnav-tab is-active" data-section="systems">Scale</a>
+            <a href="#ai-lab" class="subnav-tab" data-section="ai-lab">AI</a>
+            <a href="#security" class="subnav-tab" data-section="security">Security</a>
+            <a href="#reliability" class="subnav-tab" data-section="reliability">Reliability</a>
+          </div>
+          <button type="button" class="subnav-cta" data-open-modal="contact">
+            Let's talk
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ================= SECTION 1: PROJECTS / SCALE (DARK) ================= -->
+      <section class="section section-dark section-systems" id="systems">
+        <div class="container">
+          <div class="section-intro reveal">
+            <span class="eyebrow-pill eyebrow-dark" data-bind="systems.eyebrow">PROJECTS &amp; SCALE</span>
+            <h2 class="section-heading section-heading-lg" data-bind="systems.heading">
+              Full-stack engineering that turns ideas into working products.
+            </h2>
+          </div>
+
+          <!-- Row 1: Asymmetric Split — Sky-Blue Gradient Build/Pipeline Card -->
+          <div class="split-row reveal">
+            <div class="split-copy">
+              <h3 class="split-title" data-bind="systems.flagship.title">
+                GroceryMart — a complete shop counter that runs entirely in the browser.
+              </h3>
+              <p class="split-body" data-bind="systems.flagship.description"></p>
+              <button type="button" class="text-link-bright" data-open-project="grocerymart">
+                <span data-bind="systems.flagship.cta">Inspect GroceryMart case study</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="showcase-card card-mesh-sky">
+              <div class="ui-window ui-window-dark">
+                <div class="ui-window-bar">
+                  <div class="ui-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="ui-file" data-bind="systems.flagship.workflowFile">grocerymart-release.yml</span>
+                  <span class="ui-status-badge">
+                    <span class="status-dot-green" aria-hidden="true"></span> Passed
+                  </span>
+                </div>
+                <div class="ui-commit-header">
+                  <strong data-bind="systems.flagship.commitTitle">feat(billing): add printable invoices, dues &amp; CSV export</strong>
+                  <small><span data-bind="systems.flagship.commitMeta">main • offline-ready • 0 backend services</span> • <span data-bind="systems.flagship.demoBadge">Interactive demo</span></small>
+                </div>
+                <div class="pipeline-board" id="pipelineBoard">
+                  <!-- Populated dynamically from PORTFOLIO_DATA -->
+                </div>
+                <div class="pipeline-log" id="pipelineLog" aria-live="polite">
+                  <div class="log-head">
+                    <span id="logJobName">build-web (12s)</span>
+                    <span class="log-hint" data-bind="systems.flagship.logHint">Click any job to inspect the sample build log</span>
+                  </div>
+                  <pre id="logOutput"></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Integrations Emerald Gradient Card -->
+          <div class="split-row reveal">
+            <div class="split-copy">
+              <h3 class="split-title" data-bind="systems.integrations.title">
+                A practical toolkit that adapts to the product.
+              </h3>
+              <p class="split-body" data-bind="systems.integrations.description"></p>
+              <div class="split-divider"></div>
+              <div class="stat-lockup">
+                <div class="stat-figure" id="integrationCounter" data-count-target="6" data-suffix="+">6+</div>
+                <p class="stat-caption" data-bind="systems.integrations.metricLabel"></p>
+              </div>
+            </div>
+
+            <div class="showcase-card card-mesh-emerald">
+              <div class="integration-tiles" id="integrationTiles">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: AI-Driven Velocity Lavender Card -->
+          <div class="split-row reveal">
+            <div class="split-copy">
+              <h3 class="split-title" data-bind="systems.aiHighlight.title">
+                Practical AI that turns messy receipts into clean, usable data.
+              </h3>
+              <p class="split-body" data-bind="systems.aiHighlight.description"></p>
+              <div class="mini-feature-list" id="aiMiniBullets">
+                <!-- Populated dynamically -->
+              </div>
+              <button type="button" class="text-link-bright" data-open-project="receipt-ocr">
+                <span data-bind="systems.aiHighlight.cta">Explore the Receipt OCR project</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="showcase-card card-mesh-lavender">
+              <div class="mini-prompt-shell">
+                <div class="mini-prompt-head">
+                  <span class="sparkle-icon" aria-hidden="true">✦</span>
+                  <div>
+                    <strong>Receipt OCR assistant</strong>
+                    <small>Notebook workflow preview</small>
+                  </div>
+                </div>
+                <div class="mini-prompt-bubble">
+                  <code class="prompt-q">Can a folder of receipt photos become a clean table?</code>
+                  <p>Yes — <code>receipt_ocr.ipynb</code> reads each receipt through Ollama, then returns a tidy <code>pandas.DataFrame</code> ready to clean, query and analyse.</p>
+                </div>
+                <button type="button" class="mini-prompt-input-btn" data-jump-prompt="true">
+                  <span>Ask a question or type '/' for topics</span>
+                  <span class="send-circle" aria-hidden="true">↑</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: SCROLL-REVEAL PHILOSOPHY QUOTE (DARK) ================= -->
+      <section class="section section-testimonial" id="philosophy" aria-label="How I work">
+        <div class="testimonial-glow" aria-hidden="true"></div>
+        <div class="container testimonial-inner">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote class="scroll-quote" id="scrollQuote" data-quote-target="testimonial.quote">
+            I enjoy turning ideas into real, working applications — and I'm always learning new technologies to write better code and deliver better results.
+          </blockquote>
+          <div class="testimonial-author reveal">
+            <div class="author-avatar" aria-hidden="true" data-bind="testimonial.initials">AK</div>
+            <div>
+              <strong data-bind="testimonial.author">Ashish Kumar</strong>
+              <span data-bind="testimonial.role">Full Stack Developer • CS Student, Kolkata</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 3: AI BENTO GRID (DARK) ================= -->
+      <section class="section section-dark section-ai-lab" id="ai-lab">
+        <div class="container">
+          <div class="section-intro reveal">
+            <span class="eyebrow-pill eyebrow-dark" data-bind="aiBento.eyebrow">AI &amp; PRODUCT LAB</span>
+            <h2 class="section-heading section-heading-lg" data-bind="aiBento.heading">
+              Practical AI with thoughtful interfaces.
+            </h2>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Top-Left: Wide Purple Gradient Card -->
+            <article class="bento-card bento-wide card-mesh-violet reveal">
+              <div class="bento-icon-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z" stroke-linejoin="round" />
+                  <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="bento-title" data-bind="aiBento.copilotCard.title">
+                Useful AI, built around real workflows — not demos.
+              </h3>
+              <p class="bento-copy" data-bind="aiBento.copilotCard.description"></p>
+              <button type="button" class="text-link-bright" data-open-project="receipt-ocr">
+                <span data-bind="aiBento.copilotCard.cta">Read the Receipt OCR breakdown</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </article>
+
+            <!-- Top-Right: Metric Card + Isometric Tile -->
+            <article class="bento-card bento-metric reveal">
+              <div class="metric-huge" id="featuredMetric" data-count-target="3" data-suffix="">3</div>
+              <p class="metric-label" data-bind="aiBento.metricCard.caption"></p>
+              <small class="metric-sub" data-bind="aiBento.metricCard.subtext"></small>
+              <div class="mini-iso-badge" aria-hidden="true">
+                <div class="mini-iso-top">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="url(#miniCopilotGrad)" stroke-width="2">
+                    <defs>
+                      <linearGradient id="miniCopilotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="100%" stop-color="#c084fc" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="mini-iso-shadow"></div>
+              </div>
+            </article>
+
+            <!-- Middle: Full-Width Iridescent Interactive Copilot Prompt Card -->
+            <article class="bento-card bento-full card-mesh-iridescent reveal" id="interactivePromptCard">
+              <div class="prompt-card-inner">
+                <div class="prompt-card-header">
+                  <div class="prompt-brand">
+                    <span class="prompt-orb" aria-hidden="true"></span>
+                    <div>
+                      <strong>Ask Ashish's Portfolio Copilot</strong>
+                      <small>Interactive Q&amp;A • Try a command or type your own question</small>
+                    </div>
+                  </div>
+                  <div class="prompt-topic-chips" id="promptTopicChips"></div>
+                </div>
+
+                <div class="prompt-response-area" id="promptResponse" aria-live="polite">
+                  <p>👋 Pick a topic pill above or type <code>/stack</code>, <code>/projects</code>, <code>/availability</code>, <code>/architecture</code>, or <code>/education</code> below.</p>
+                </div>
+
+                <form class="prompt-input-row" id="promptForm" autocomplete="off">
+                  <input
+                    type="text"
+                    id="promptInput"
+                    placeholder="Ask about projects, skills, education or availability..."
+                    aria-label="Ask a question about Ashish Kumar's work and background"
+                  />
+                  <button type="submit" class="prompt-send-btn" aria-label="Send prompt">
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
+
+              <button type="button" class="pause-ambient-btn" id="pauseAmbientBtn" aria-pressed="false">
+                <span id="pauseAmbientIcon" aria-hidden="true">⏸</span>
+                <span id="pauseAmbientLabel">Pause</span>
+              </button>
+            </article>
+
+            <!-- Bottom: Full-Width Case Study Split Card -->
+            <article class="bento-card bento-full bento-case-split reveal">
+              <div class="case-split-copy">
+                <span class="case-eyebrow" data-bind="aiBento.caseStudy.eyebrow">FEATURED CASE STUDY</span>
+                <h3 class="case-split-title" data-bind="aiBento.caseStudy.title"></h3>
+                <div class="case-stats-row" id="caseStatsRow"></div>
+                <button type="button" class="text-link-bright" data-open-project="msm-entertainment">
+                  <span data-bind="aiBento.caseStudy.cta">Explore MSM Entertainment</span>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <div class="case-split-visual" aria-hidden="true">
+                <div class="telemetry-preview">
+                  <div class="telemetry-head">
+                    <span class="status-dot-green"></span>
+                    <span>MSM ENTERTAINMENT • Motion timeline</span>
+                  </div>
+                  <div class="telemetry-bars">
+                    <span style="--h: 26%"></span>
+                    <span style="--h: 38%"></span>
+                    <span style="--h: 34%"></span>
+                    <span style="--h: 94%" class="is-spike"></span>
+                    <span style="--h: 78%" class="is-spike"></span>
+                    <span style="--h: 48%"></span>
+                    <span style="--h: 64%"></span>
+                    <span style="--h: 42%"></span>
+                    <span style="--h: 58%"></span>
+                  </div>
+                  <div class="telemetry-note">
+                    <code>msm →</code> Intro once per session → scroll reveals → magnetic buttons → count-up stats → animated contact success.
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 4: WORKFLOW / SECURITY (LIGHT MODE CONTRAST FLIP) ================= -->
+      <section class="section section-light" id="security">
+        <div class="container">
+          <div class="section-intro centered reveal">
+            <span class="eyebrow-pill eyebrow-light" data-bind="security.eyebrow">ENGINEERING WORKFLOW</span>
+            <h2 class="section-heading section-heading-lg text-dark" data-bind="security.heading">
+              Careful checks and resilient defaults, at every step.
+            </h2>
+          </div>
+
+          <!-- Deep Royal Navy Featured Release-Checks Card -->
+          <div class="navy-showcase reveal">
+            <div class="navy-showcase-head">
+              <h3 data-bind="security.cardTitle">
+                Ship dependable software with clean data, consistent checks, and resilient defaults.
+              </h3>
+              <div class="navy-actions">
+                <button type="button" class="text-link-light-on-navy" data-open-project="grocerymart">
+                  <span data-bind="security.cardCta">See these choices in GroceryMart</span>
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="rerun-btn" id="rerunMatrixBtn">↻ Simulate rerun</button>
+              </div>
+            </div>
+
+            <div class="frosted-dag-card">
+              <div class="dag-header">
+                <div class="dag-file">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M4 2.5h5.5L12.5 5.5V13.5H4V2.5Z" />
+                    <path d="M9 2.5v3.5h3.5" />
+                  </svg>
+                  <span data-bind="security.workflowFile">release-checks.yml</span>
+                  <span class="demo-pill demo-pill-light" data-bind="security.demoBadge">Interactive demo</span>
+                </div>
+                <span class="dag-pill" id="dagSummaryPill" data-bind="security.summaryPill">6 checks passed • ready to ship</span>
+              </div>
+
+              <div class="dag-matrix-grid" id="dagMatrixGrid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 5: RELIABILITY IMPACT STORY (LIGHT MODE) ================= -->
+      <section class="section section-light section-reliability" id="reliability">
+        <div class="container">
+          <div class="impact-split-card reveal">
+            <div class="impact-copy">
+              <span class="eyebrow-inline-blue" data-bind="security.impactStory.eyebrow">MEASURED IMPACT</span>
+              <h3 data-bind="security.impactStory.title"></h3>
+              <button type="button" class="text-link-blue" data-open-project="grocerymart">
+                <span data-bind="security.impactStory.cta">Read GroceryMart case study</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div class="impact-visual">
+              <div class="impact-badge-word" data-bind="security.impactStory.badge">GROCERYMART</div>
+              <div class="impact-metrics-grid" id="impactMetricsGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 6: BOTTOM CTA & RECOGNITION (DARK) ================= -->
+      <section class="section section-dark section-closing" id="contact">
+        <div class="container">
+          <div class="closing-cta reveal">
+            <h2>Have an idea worth<br />building well?</h2>
+            <p class="closing-sub">I'm open to internships, student projects and freelance builds — let's make something real.</p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn-primary-light" data-open-modal="contact">
+                Start a conversation
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 3 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="btn-outline-dark" id="copyEmailBtn">
+                Copy email
+              </button>
+            </div>
+            <p class="closing-direct">
+              Prefer email? <a href="mailto:bd8566987@gmail.com" data-bind="brand.email">bd8566987@gmail.com</a>
+            </p>
+          </div>
+
+          <div class="recognition-grid" id="recognitionGrid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 7: FAQ & FOOTNOTES (DARK) ================= -->
+      <section class="section section-dark section-faq" id="faq">
+        <div class="container">
+          <h2 class="faq-heading reveal" data-bind="faq.heading">Frequently asked questions.</h2>
+          <div class="faq-layout reveal">
+            <aside class="faq-sidebar" id="faqTabs" role="tablist" aria-label="FAQ categories">
+              <!-- Populated dynamically -->
+            </aside>
+            <div class="faq-list" id="faqList">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="footnotes" id="footnotesList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER (DARK SLATE #161B22) ================= -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#top" class="footer-wordmark" data-bind="brand.name">Ashish Kumar</a>
+          <p data-bind="brand.role">Full Stack Developer &amp; CS Student</p>
+          <small data-bind="brand.location">Kolkata, West Bengal • Open to remote</small>
+        </div>
+        <div class="footer-columns" id="footerColumns">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span data-bind="brand.copyright">© 2026 Ashish Kumar. Built with care from Kolkata.</span>
+        <span class="footer-tip">Press <kbd>/</kbd> anywhere to open quick jump</span>
+      </div>
+    </footer>
+
+    <!-- ================= PROJECT CASE STUDY MODAL ================= -->
+    <div class="modal-backdrop" id="projectModal" hidden aria-modal="true" role="dialog" aria-labelledby="projectModalTitle">
+      <div class="modal-sheet">
+        <button type="button" class="modal-close" data-close-modal="projectModal" aria-label="Close case study">✕</button>
+        <div id="projectModalBody"></div>
+      </div>
+    </div>
+
+    <!-- ================= CONTACT MODAL ================= -->
+    <div class="modal-backdrop" id="contactModal" hidden aria-modal="true" role="dialog" aria-labelledby="contactModalTitle">
+      <div class="modal-sheet modal-sheet-sm">
+        <button type="button" class="modal-close" data-close-modal="contactModal" aria-label="Close contact form">✕</button>
+        <span class="eyebrow-pill eyebrow-dark">CONTACT</span>
+        <h2 id="contactModalTitle" class="modal-title">Let's build something together.</h2>
+        <p class="modal-sub">Tell me a little about your project, internship role or idea. I usually reply within 24 hours.</p>
+        <p class="modal-sub modal-direct">
+          Prefer email? <a href="mailto:bd8566987@gmail.com" data-bind="brand.email">bd8566987@gmail.com</a>
+        </p>
+        <form id="contactForm" class="contact-form" novalidate>
+          <label>
+            <span>Your name</span>
+            <input type="text" name="name" required maxlength="80" autocomplete="name" placeholder="e.g. Priya Sharma" />
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" required maxlength="120" autocomplete="email" placeholder="you@example.com" />
+          </label>
+          <label>
+            <span>Project, internship or idea</span>
+            <textarea name="message" rows="4" required minlength="10" maxlength="3000" placeholder="A short note about what you're building, the timeline, and how I can help..."></textarea>
+          </label>
+          <label class="hp-field" aria-hidden="true">
+            <span>Leave this field empty</span>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+          <p class="form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+          <div class="contact-actions">
+            <button type="submit" class="btn-primary-light" id="contactSubmitBtn">Send message</button>
+            <button type="button" class="btn-outline-dark" id="modalCopyEmailBtn">Copy email address</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= COMMAND PALETTE (/ or Ctrl+K) ================= -->
+    <div class="modal-backdrop" id="paletteModal" hidden aria-modal="true" role="dialog" aria-label="Quick navigation">
+      <div class="palette-sheet">
+        <div class="palette-input-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input type="text" id="paletteInput" placeholder="Jump to a section, case study or action..." autocomplete="off" aria-label="Search commands" />
+          <kbd>Esc</kbd>
+        </div>
+        <div class="palette-results" id="paletteResults" role="listbox" aria-label="Commands"></div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+      <div style="padding: 24px; text-align: center; background: #0f131f; color: #fff">
+        This portfolio's interactive demos need JavaScript. You can still reach Ashish at
+        <a href="mailto:bd8566987@gmail.com" style="text-decoration: underline">bd8566987@gmail.com</a>.
+      </div>
+    </noscript>
+
+    <script type="module" src="./data.js"></script>
+    <script type="module" src="./script.js"></script>
   </body>
 </html>

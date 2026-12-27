@@ -2,7 +2,7 @@
 // Proxies the public GitHub repos list so the browser never hits GitHub's
 // rate limit directly (GITHUB_TOKEN stays server-side). Responses are cached
 // at the edge with stale-while-revalidate.
-const USER = process.env.GITHUB_USER || "ashish-kr09";
+const USER = process.env.GITHUB_USER || "knightking18-kss";
 
 export async function GET() {
   const headers: Record<string, string> = {
